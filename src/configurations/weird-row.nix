@@ -41,6 +41,7 @@
             weird_row-lldap
             weird_row-lidarr
             weird_row-loki
+            weird_row-maddy
             weird_row-miniflux
             weird_row-ripe-atlas
             weird_row-rustical
