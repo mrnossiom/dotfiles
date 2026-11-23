@@ -116,3 +116,21 @@ resource "hcloud_storage_box_subaccount" "rowrack_tangled" {
     samba_enabled = true
   }
 }
+
+resource "random_password" "rowrack_transfer_password" {
+  length           = 64
+  override_special = "ÄÖÜäöüß^°!§$%/()=?+#-.,;:~*@{}_&"
+}
+
+resource "hcloud_storage_box_subaccount" "rowrack_transfer" {
+  storage_box_id = hcloud_storage_box.rowrack.id
+
+  password = random_password.rowrack_transfer_password.result
+
+  name           = "transfer"
+  home_directory = "transfer"
+
+  access_settings = {
+    samba_enabled = true
+  }
+}

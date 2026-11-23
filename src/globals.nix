@@ -19,6 +19,7 @@
       static = "static.${wiro-world}";
       status = "status.${wiro-world}";
       tangled-knot = "knot.${wiro-world}";
+      transfer = "transfer.${wiro-world}";
       vaultwarden = "vault.${wiro-world}";
       website = wiro-world;
 
