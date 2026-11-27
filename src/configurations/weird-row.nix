@@ -30,6 +30,7 @@
             weird_row-bluesky-pds
             weird_row-caddy
             weird_row-caddy-tailscale
+            weird_row-forgejo
             weird_row-gatus
             weird_row-goatcounter
             weird_row-grafana

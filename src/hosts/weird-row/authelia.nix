@@ -65,6 +65,12 @@
             user = "uid=authelia,ou=people,dc=wiro,dc=world";
             # Set in `AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE`.
             # password = "";
+
+            attributes.extra.sshpublickey = {
+              name = "ssh_public_key";
+              multi_valued = true;
+              value_type = "string";
+            };
           };
 
           access_control = {
@@ -107,6 +113,7 @@
                 rustical = mkStrictPolicy "two_factor" [ "group:service:rustical" ];
                 vaultwarden = mkStrictPolicy "two_factor" [ "group:service:vaultwarden" ];
                 hedgedoc = mkStrictPolicy "two_factor" [ "group:service:hedgedoc" ];
+                forgejo = mkStrictPolicy "two_factor" [ "group:service:forgejo" ];
               };
 
             claims_policies = {
@@ -123,6 +130,13 @@
                 "groups"
                 "preferred_username"
               ];
+              forgejo = {
+                custom_claims.ssh_public_key = { };
+              };
+            };
+
+            scopes = {
+              ssh_keys.claims = [ "ssh_public_key" ];
             };
 
             clients = [
@@ -185,6 +199,22 @@
                 consent_mode = "implicit";
 
                 token_endpoint_auth_method = "client_secret_post";
+              }
+              {
+                client_name = "Forgejo";
+                client_id = "forgejo";
+                client_secret = "$pbkdf2-sha256$310000$buACq0dcRpZLPooqMCCycw$i2CKivOZyK/skiPeL.9/ZbbBnlM6jzEzwkz4.1pgt2E";
+                redirect_uris = [ "https://${self.globals.domains.git}/user/oauth2/Authelia/callback" ];
+                authorization_policy = "forgejo";
+                claims_policy = "forgejo";
+                scopes = [
+                  "openid"
+                  "email"
+                  "profile"
+                  "groups"
+                  "ssh_keys"
+                ];
+                consent_mode = "implicit";
               }
             ];
           };

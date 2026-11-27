@@ -10,6 +10,7 @@
       # wiro.world public
       authelia = "auth.${wiro-world}";
       cdav = "cdav.${wiro-world}";
+      git = "git.${wiro-world}";
       goatcounter = "stats.${wiro-world}";
       headscale = "headscale.${wiro-world}";
       hedgedoc = "hedgedoc.${wiro-world}";

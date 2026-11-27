@@ -150,6 +150,14 @@ resource "hcloud_zone_rrset" "wiro_world-transfer-cname" {
     { value = "weird-row.portal" },
   ]
 }
+resource "hcloud_zone_rrset" "wiro_world-git-cname" {
+  zone = hcloud_zone.wiro_world.name
+  name = "git"
+  type = "CNAME"
+  records = [
+    { value = "weird-row.portal" },
+  ]
+}
 
 ## External services
 

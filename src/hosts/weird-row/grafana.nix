@@ -85,7 +85,10 @@
             };
           };
 
-          declarativePlugins = with pkgs.grafanaPlugins; [ prometheus loki ];
+          declarativePlugins = with pkgs.grafanaPlugins; [
+            prometheus
+            loki
+          ];
 
           provision = {
             enable = true;
