@@ -62,7 +62,7 @@
 
             # repo.scan_path = "";
             lfs.store_path = "${config.services.hetzner.storageBoxes.tangled.mountPoint}/lfs";
-            git.object_format = "sha256";
+            git.object_format = "sha1";
 
             atproto.plc_directory = "https://plc.directory";
             xrpc.trusted_proxy_header = "x-forwarded-for";
