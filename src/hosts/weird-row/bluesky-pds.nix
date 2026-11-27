@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.modules.nixos.weird_row-bluesky-pds = { config, upkgs, ... }: {
+  flake.modules.nixos.weird_row-bluesky-pds = { config, ... }: {
     config = {
       local.ports.pds = 3001;
 
@@ -20,7 +20,6 @@
 
       services.bluesky-pds = {
         enable = true;
-        package = upkgs.bluesky-pds;
 
         environmentFiles = [
           config.sops.templates."bluesky-pds.env".path

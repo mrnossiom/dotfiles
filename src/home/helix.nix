@@ -109,7 +109,6 @@
               clang-tools
               gopls
               kotlin-language-server
-              ltex-ls
               marksman
               nil
               bash-language-server

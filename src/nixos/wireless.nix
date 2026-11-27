@@ -63,10 +63,10 @@
         openFirewall = true;
 
         # Advertise the machine, so we can be found as `<hostname>.local`
-        publish = {
-          enable = true;
-          addresses = true;
-          workstation = true;
+        settings.publish = {
+          disable-publishing = false;
+          publish-addresses = true;
+          publish-workstation = true;
         };
       };
 

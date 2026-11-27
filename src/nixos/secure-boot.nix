@@ -19,8 +19,6 @@
         autoEnrollKeys.enable = true;
       };
 
-      boot.initrd.systemd.enable = true;
-
       environment.systemPackages = [
         # For debugging and troubleshooting Secure Boot
         upkgs.sbctl

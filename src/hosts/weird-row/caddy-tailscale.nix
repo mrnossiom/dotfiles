@@ -102,7 +102,7 @@
                 plugins = [
                   "github.com/tailscale/caddy-tailscale@v0.0.0-20260826180304-de41b249af4f"
                 ];
-                hash = "sha256-9/1L9s6dO35Bd8h/96DO2gY6akqXZ5aoPMsaXI5mDBw=";
+                hash = "sha256-rEHeikLdkqExyUj2yB/RNyU4nknsAaBWjtRDVQYqWjw=";
               };
 
               environmentFile = config.sops.templates."caddy-tailscale.env".path;

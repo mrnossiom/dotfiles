@@ -1,7 +1,6 @@
 {
   flake.modules.homeManager.kitty =
     {
-      upkgs,
       pkgs,
       lib,
       config,
@@ -24,7 +23,6 @@
 
         programs.kitty = {
           enable = true;
-          package = upkgs.kitty;
 
           settings = {
             confirm_os_window_close = 0;

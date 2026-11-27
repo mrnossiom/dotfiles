@@ -27,7 +27,6 @@
             delta
             doggo
             dust
-            encfs
             fastfetch
             fd
             ffmpeg

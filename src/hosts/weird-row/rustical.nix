@@ -4,7 +4,6 @@
     {
       config,
       lib,
-      upkgs,
       ...
     }:
     {
@@ -16,23 +15,15 @@
           RUSTICAL_OIDC__CLIENT_SECRET=${config.sops.placeholder."rustical/oidc_secret"}
         '';
 
-        # PATCH: needed to use versions above v0.15
-        systemd.services.rustical.serviceConfig.ExecStart =
-          lib.mkForce "${lib.getExe config.services.rustical.package} serve";
-
         services.rustical = {
           enable = true;
-          package = upkgs.rustical;
 
           environmentFiles = [
             config.sops.templates."rustical.env".path
           ];
 
           settings = {
-            http = {
-              host = "[::]";
-              port = config.local.ports.rustical.number;
-            };
+            http.bind = "[::]:${config.local.ports.rustical.string}";
 
             oidc = {
               name = "Authelia";
@@ -56,7 +47,7 @@
         };
 
         services.caddy.virtualHosts.${self.globals.domains.cdav}.extraConfig = ''
-          reverse_proxy http://localhost:${toString config.services.rustical.settings.http.port}
+          reverse_proxy http://localhost:${config.local.ports.rustical.string}
         '';
       };
     };

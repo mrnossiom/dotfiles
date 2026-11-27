@@ -2,7 +2,7 @@
   description = "NixOS and Home Manager configuration for Milo's laptops";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
     unixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
 
     home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
@@ -47,11 +47,11 @@
     ## Packages
 
     git-leave.url = "github:mrnossiom/git-leave";
-    git-leave.inputs.nixpkgs.follows = "nixpkgs";
+    git-leave.inputs.nixpkgs.follows = "unixpkgs";
     git-leave.inputs.rust-overlay.follows = "rust-overlay";
 
     git-pages.url = "git+https://codeberg.org/git-pages/git-pages";
-    git-pages.inputs.nixpkgs.follows = "nixpkgs";
+    git-pages.inputs.nixpkgs.follows = "unixpkgs";
 
     helix.url = "github:helix-editor/helix";
     helix.inputs.nixpkgs.follows = "unixpkgs";
@@ -64,20 +64,8 @@
     nix-alien.url = "github:thiagokokada/nix-alien";
     nix-alien.inputs.nixpkgs.follows = "nixpkgs";
 
-    tangled.url = "git+https://tangled.org/tangled.org/core?ref=v1.20.0";
+    tangled.url = "git+https://tangled.org/tangled.org/core?ref=v1.20.1";
     tangled.inputs.nixpkgs.follows = "unixpkgs";
-    # remove useless tangled inputs
-    tangled.inputs = {
-      actor-typeahead-src.follows = "";
-      htmx-src.follows = "";
-      htmx-ws-src.follows = "";
-      ibm-plex-mono-src.follows = "";
-      inter-fonts-src.follows = "";
-      lucide-src.follows = "";
-      mermaid-src.follows = "";
-      tailwindcss-animated-src.follows = "";
-      timeless-fonts-src.follows = "";
-    };
 
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "unixpkgs";
