@@ -1,6 +1,6 @@
 keys:
   # Machine keys
-  - &neo-wiro age1cgtrsfa25vjzmky09ad3pz655n65lpgts8uq4pmmhmveq32wv4mqu2fz55
+  - &neo-wiro age13vh8psukhytsqcee0ce3z6e4aplh7hcf095nyy8hfmvwwvkl0dqqnne6rk
   - &archaic-wiro age16sjet3257u32jthwta857fyhnwa026gdksyvf7ruclgkrfqnu9es4wn6eh
 
   # Server keys
