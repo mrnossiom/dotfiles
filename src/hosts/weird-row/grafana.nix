@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.modules.nixos.weird_row-grafana =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
       config = {
         local.ports.grafana = 3002;
@@ -84,6 +84,8 @@
               startTLS_policy = "MandatoryStartTLS";
             };
           };
+
+          declarativePlugins = with pkgs.grafanaPlugins; [ prometheus loki ];
 
           provision = {
             enable = true;
