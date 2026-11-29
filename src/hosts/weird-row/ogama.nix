@@ -7,6 +7,7 @@
         "immich.ogama.me"
         "jellyfin.ogama.me"
         "lsi.ogama.me"
+        "notes.ogama.me"
         "rustical.ogama.me"
         "wakapi.ogama.me"
 
