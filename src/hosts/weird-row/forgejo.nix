@@ -6,6 +6,13 @@
       config = {
         local.ports.forgejo = 3026;
 
+        sops.secrets."forgejo/oidc_secret" = {
+          owner = "forgejo";
+        };
+        sops.secrets."forgejo/smtp_password" = {
+          owner = "forgejo";
+        };
+
         services.forgejo = {
           enable = true;
           database.type = "sqlite3";
@@ -16,6 +23,7 @@
               DOMAIN = self.globals.domains.git;
               ROOT_URL = "https://${self.globals.domains.git}/";
               HTTP_PORT = config.local.ports.forgejo.number;
+              SSH_PORT = lib.lists.head config.services.openssh.ports;
             };
 
             openid = {
@@ -30,19 +38,21 @@
               SHOW_REGISTRATION_BUTTON = false;
             };
 
-            # mailer = {
-            #   ENABLED = true;
-            #   SMTP_ADDR = "mail.example.com";
-            #   FROM = "noreply@${domain}";
-            #   USER = "noreply@${domain}";
-            # };
+            mailer = {
+              ENABLED = true;
+              USER = "resend";
+              # PASSWD = ...
+              SMTP_ADDR = "smtp.resend.com";
+              SMTP_PORT = 2587;
+              FROM = "git@services.wiro.world";
+            };
+          };
+          secrets = {
+            mailer.PASSWD = config.sops.secrets."forgejo/smtp_password".path;
           };
         };
 
         sops.secrets."forgejo/admin_password" = {
-          owner = "forgejo";
-        };
-        sops.secrets."forgejo/oidc_secret" = {
           owner = "forgejo";
         };
         systemd.services.forgejo.preStart =
