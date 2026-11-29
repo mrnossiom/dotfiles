@@ -5,6 +5,10 @@
     {
       config = {
         local.ports.forgejo = 3026;
+        local.ports.forgejo-ssh = {
+          number = 2200;
+          public = true;
+        };
 
         sops.secrets."forgejo/oidc_secret" = {
           owner = "forgejo";
@@ -23,7 +27,13 @@
               DOMAIN = self.globals.domains.git;
               ROOT_URL = "https://${self.globals.domains.git}/";
               HTTP_PORT = config.local.ports.forgejo.number;
-              SSH_PORT = lib.lists.head config.services.openssh.ports;
+
+              START_SSH_SERVER = true;
+              SSH_LISTEN_HOST = "0.0.0.0";
+              SSH_LISTEN_PORT = config.local.ports.forgejo-ssh.number;
+              SSH_PORT = config.local.ports.forgejo-ssh.number;
+              SSH_DOMAIN = "git.wiro.world";
+              BUILTIN_SSH_SERVER_USER = "git";
             };
 
             openid = {
