@@ -142,14 +142,6 @@ resource "hcloud_zone_rrset" "wiro_world-jellyfin-cname" {
     { value = "weird-row.portal" },
   ]
 }
-resource "hcloud_zone_rrset" "wiro_world-transfer-cname" {
-  zone = hcloud_zone.wiro_world.name
-  name = "transfer"
-  type = "CNAME"
-  records = [
-    { value = "weird-row.portal" },
-  ]
-}
 resource "hcloud_zone_rrset" "wiro_world-git-cname" {
   zone = hcloud_zone.wiro_world.name
   name = "git"

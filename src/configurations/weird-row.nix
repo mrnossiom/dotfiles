@@ -47,7 +47,6 @@
             weird_row-static
             weird_row-tailscale
             weird_row-tangled
-            weird_row-transfer-sh
             weird_row-vaultwarden
           ];
 
