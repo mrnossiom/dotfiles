@@ -5,12 +5,14 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     unixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    # nix-darwin.url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.11";
     nix-darwin.url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
+    # stylix.url = "github:nix-community/stylix?ref=release-26.11";
     stylix.url = "github:nix-community/stylix?ref=release-26.05";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
