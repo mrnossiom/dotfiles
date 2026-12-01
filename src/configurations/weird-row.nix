@@ -85,8 +85,8 @@
               ];
               linkConfig.RequiredForOnline = "routable";
             };
-            # wrote a file in /etc/systemd/networking/ that override networking.interfaces
-            services.cloud-init.network.enable = false;
+            # writes a network configuration that takes precedence
+            services.cloud-init.enable = false;
 
             services.qemuGuest.enable = true;
 
