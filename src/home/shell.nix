@@ -68,8 +68,6 @@
             # that depends on fish internal ls wrappers and can be overridden by
             # bad configuration. (e.g. NixOS `environment.shellAliases` default)
             ls = "${lib.getExe pkgs.eza}";
-
-            pasters = "${lib.getExe pkgs.curl} --data-binary @- https://paste.rs/";
           };
 
           shellAbbrs = {
@@ -146,20 +144,6 @@
 
               mkdir $dir
               cd $dir
-            '';
-          }
-          // lib.optionalAttrs (!pkgs.stdenv.isDarwin) {
-            change-mac = ''
-              set dev (nmcli --get-values GENERAL.DEVICE,GENERAL.TYPE device show | sed '/^wifi/!{h;d;};x;q')
-              sudo ip link set $dev down
-
-              if test "$argv[1]" = "reset";
-                  sudo ${lib.getExe pkgs.macchanger} --permanent $dev
-              else;
-                  sudo ${lib.getExe pkgs.macchanger} --ending --another $dev
-              end
-
-              sudo ip link set $dev up
             '';
           };
         };
