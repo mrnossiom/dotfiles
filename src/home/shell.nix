@@ -70,8 +70,6 @@
             ls = "${lib.getExe pkgs.eza}";
 
             pasters = "${lib.getExe pkgs.curl} --data-binary @- https://paste.rs/";
-
-            mkcd = "mkdir $argv[1] && builtin cd $argv[1]";
           };
 
           shellAbbrs = {
@@ -133,6 +131,8 @@
               cp "$realpath" "$path"
               chmod 644 "$path"
             '';
+
+            mkcd = "mkdir $argv[1] && builtin cd $argv[1]";
 
             # Quickly explore a derivation (using registry syntax)
             # e.g. `cdd nixpkgs#fontforge` or `cdd unixpkgs#fontforge`
