@@ -65,10 +65,17 @@
               magic_dns = true;
               base_domain = "net.wiro.world";
 
-              override_local_dns = false;
-              # nameservers, extra_records should not be used then overriding is not set
-              # I prefer to not mess with the clients own DNS config
-              # <https://tailscale.com/docs/reference/dns-in-tailscale#override-dns-servers>
+              # I would rather not mess with the clients's own DNS config but
+              # overring is needed on some platforms (e.g. iOS) for proper
+              # resolution of magic DNS.
+              nameservers.global = [
+                # hard.dnsforge.de
+                "49.12.222.213"
+                "88.198.122.154"
+                "2a01:4f8:c17:2c61::213"
+                "2a01:4f8:c013:5ec0::154"
+              ];
+              override_local_dns = true;
             };
 
             oidc = {
