@@ -64,7 +64,7 @@
     nix-alien.url = "git+https://github.com/thiagokokada/nix-alien";
     nix-alien.inputs.nixpkgs.follows = "nixpkgs";
 
-    tangled.url = "git+https://tangled.org/tangled.org/core?ref=v1.20.1";
+    tangled.url = "git+https://tangled.org/tangled.org/core?ref=v1.20.2";
     tangled.inputs.nixpkgs.follows = "unixpkgs";
 
     zen-browser.url = "git+https://github.com/0xc000022070/zen-browser-flake";

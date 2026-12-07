@@ -735,6 +735,22 @@
         "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-go": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -1054,21 +1070,22 @@
         "nixpkgs": [
           "unixpkgs"
         ],
+        "nixpkgs-go": "nixpkgs-go",
         "nixpkgs-pds": "nixpkgs-pds",
         "sqlite-lib-src": "sqlite-lib-src",
         "timeless-fonts-src": "timeless-fonts-src"
       },
       "locked": {
-        "lastModified": 1794841019,
-        "narHash": "sha256-G9GqopFb5msKSPs54IYLY6i6UotO1nm1T4jP9NI21K8=",
-        "ref": "v1.20.1",
-        "rev": "af4f4d69adfc252b6a06cf3394e37ddf6eb4a4e2",
-        "revCount": 6544,
+        "lastModified": 1796668999,
+        "narHash": "sha256-k5qfFx6arXOLVx1lVnzSVZtUfaUL87HK6mlVwbRJ2/Y=",
+        "ref": "v1.20.2",
+        "rev": "cb737fdd78d9c4efd7d284495df643d204840fe9",
+        "revCount": 6817,
         "type": "git",
         "url": "https://tangled.org/tangled.org/core"
       },
       "original": {
-        "ref": "v1.20.1",
+        "ref": "v1.20.2",
         "type": "git",
         "url": "https://tangled.org/tangled.org/core"
       }
