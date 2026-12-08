@@ -158,7 +158,10 @@
 
             git = {
               diffRenderers = [
-                { command = "difft --color=always"; type = "extDiff"; }
+                {
+                  command = "difft --color=always";
+                  type = "extDiff";
+                }
               ];
             };
 
