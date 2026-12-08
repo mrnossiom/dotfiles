@@ -18,6 +18,7 @@
         imv
         kanshi
         launcher
+        luciole
         stylix
         sway
         thunderbird
@@ -88,7 +89,6 @@
             libreoffice-qt
             localsend
             mpv
-            nautilus
             nicotine-plus
             openscad
             pavucontrol

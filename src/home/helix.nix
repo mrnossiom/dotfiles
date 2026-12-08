@@ -38,11 +38,10 @@
               inputs'.helix.packages.default.override {
                 includeGrammarIf =
                   grammar:
-                  builtins.hasAttr
-                    "tree-sitter-${lib.replaceStrings [ "_" ] [ "-" ] grammar.name}"
-                    upkgs.tree-sitter-grammars;
+                  builtins.hasAttr "tree-sitter-${lib.replaceStrings [ "_" ] [ "-" ] grammar.name}" upkgs.tree-sitter-grammars;
                 grammarOverlays = [
-                  (final: prev:
+                  (
+                    final: prev:
                     builtins.mapAttrs (
                       name: grammar:
                       let

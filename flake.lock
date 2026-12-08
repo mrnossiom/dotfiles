@@ -580,6 +580,26 @@
         "url": "https://github.com/nix-community/lanzaboote"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796748539,
+        "narHash": "sha256-H0DALPoz6L4poHiaal5Za0KfWXjPW/si3GZyvLy20sQ=",
+        "ref": "refs/heads/main",
+        "rev": "9af3520632a175e490db8c12ebf1ec8e30d5ced4",
+        "revCount": 705,
+        "type": "git",
+        "url": "https://github.com/noctalia-dev/luciole"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/noctalia-dev/luciole"
+      }
+    },
     "microvm": {
       "inputs": {
         "nixpkgs": [
@@ -855,6 +875,7 @@
         "hypixel-bank-tracker": "hypixel-bank-tracker",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
+        "luciole": "luciole",
         "net": "net",
         "nix-alien": "nix-alien",
         "nix-darwin": "nix-darwin",

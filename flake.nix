@@ -61,6 +61,9 @@
     hypixel-bank-tracker.inputs.nixpkgs.follows = "nixpkgs";
     hypixel-bank-tracker.inputs.rust-overlay.follows = "rust-overlay";
 
+    luciole.url = "git+https://github.com/noctalia-dev/luciole";
+    luciole.inputs.nixpkgs.follows = "nixpkgs";
+
     nix-alien.url = "git+https://github.com/thiagokokada/nix-alien";
     nix-alien.inputs.nixpkgs.follows = "nixpkgs";
 

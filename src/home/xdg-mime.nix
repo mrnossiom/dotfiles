@@ -17,11 +17,6 @@
             assertion = config.programs.imv.enable;
             message = "`xdg-mime` depends on `imv` program: default image viewer";
           }
-          {
-            assertion =
-              lib.lists.count (drv: (drv.pname or "") == pkgs.nautilus.pname) config.home.packages > 0;
-            message = "`xdg-mime` depends on `nautilus` program: default file explorer";
-          }
         ];
 
         xdg.enable = true;
@@ -31,7 +26,7 @@
 
           defaultApplications =
             let
-              files = [ "org.gnome.Nautilus.desktop" ];
+              files = [ "dev.noctalia.luciole.desktop" ];
               browser = [ "zen-beta.desktop" ];
               images = [ "imv.desktop" ];
               video = [ "mpv.desktop" ];

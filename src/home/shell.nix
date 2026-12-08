@@ -17,17 +17,50 @@
           enable = true;
 
           settings = {
-            git_branch.disabled = true;
-            git_commit.disabled = true;
-            git_metrics.disabled = false;
-            git_state.disabled = true;
-            git_status.disabled = true;
+            format = lib.concatStrings (
+              map (x: "$" + x) [
+                "nix_shell"
+                "username"
+                "hostname"
+                "local_ip"
+                "directory"
+                "vcs"
+
+                /*nixfmt:disable*/
+                "singularity" "kubernetes" "nats" "docker_context" "package"
+                "bun" "c" "cmake" "cobol" "cpp" "daml" "dart" "deno" "dotnet"
+                "elixir" "elm" "erlang" "fennel" "fortran" "gleam" "golang"
+                "gradle" "haskell" "haxe" "helm" "java" "julia" "kotlin" "lua"
+                "maven" "mojo" "nim" "nodejs" "ocaml" "odin" "opa" "perl" "php"
+                "pulumi" "purescript" "python" "quarto" "raku" "rlang" "red"
+                "ruby" "rust" "scala" "solidity" "swift" "terraform" "typst"
+                "vlang" "vagrant" "xmake" "zig" "buf" "conda" "pixi" "meson"
+                "spack" "aws" "gcloud" "openstack" "azure" "scaleway" "crystal"
+                /*nixfmt:enable */
+
+                "cmd_duration"
+
+                "line_break"
+
+                "jobs"
+                "status"
+                "container"
+                "netns"
+                "shell"
+                "character"
+              ]
+            );
 
             nix_shell = {
               # remove nix shell name
-              format = "via [$symbol]($style) ";
+              format = "[$symbol]($style)";
               symbol = " ";
             };
+
+            vcs.order = [
+              "jj"
+              "git"
+            ];
           };
         };
 

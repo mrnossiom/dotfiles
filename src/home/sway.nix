@@ -204,7 +204,7 @@
                 playerctl = lib.getExe pkgs.playerctl;
                 loginctl = lib.getExe' pkgs.systemd "loginctl";
                 brightnessctl = lib.getExe pkgs.brightnessctl;
-                nautilus = lib.getExe pkgs.nautilus;
+                luciole = lib.getExe config.programs.luciole.package;
                 makoctl = lib.getExe' pkgs.mako "makoctl";
 
                 grim = lib.getExe pkgs.grim;
@@ -216,7 +216,7 @@
               {
                 "${mod}+Return" = "exec ${cfg-sway.terminal}";
                 "${mod}+grave" = "exec kitten quick-access-terminal";
-                "${mod}+Shift+Return" = "exec ${nautilus}";
+                "${mod}+Shift+Return" = "exec ${luciole}";
                 "${mod}+Shift+q" = "kill";
                 "${mod}+d" = "exec ${cfg-sway.menu}";
                 "${mod}+Space" = "exec ${makoctl} dismiss";
