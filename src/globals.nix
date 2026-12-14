@@ -33,6 +33,7 @@
       slskd = "slskd.${wiro-world-net}";
 
       lidarr = "lidarr.${wiro-world-net}";
+      prowlarr = "prowlarr.${wiro-world-net}";
       radarr = "radarr.${wiro-world-net}";
 
       # hypixel-bank-tracker.xyz
