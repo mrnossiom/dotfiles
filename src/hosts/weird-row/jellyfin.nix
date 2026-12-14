@@ -31,6 +31,7 @@
         username = "u701292-sub4";
         credentialsFile = config.sops.templates."storage_box_movies.creds".path;
         owner = config.services.jellyfin.user;
+        group = "media";
       };
 
       services.jellyfin.enable = true;

@@ -29,9 +29,11 @@
 
       # wiro.world private net
       grafana = "console.${wiro-world-net}";
-      lidarr = "lidarr.${wiro-world-net}";
       lldap = "ldap.${wiro-world-net}";
       slskd = "slskd.${wiro-world-net}";
+
+      lidarr = "lidarr.${wiro-world-net}";
+      radarr = "radarr.${wiro-world-net}";
 
       # hypixel-bank-tracker.xyz
       hypixel-bank-tracker = "hypixel-bank-tracker.xyz";
