@@ -38,19 +38,7 @@
               inputs'.helix.packages.default.override {
                 includeGrammarIf =
                   grammar:
-                  builtins.hasAttr "tree-sitter-${lib.replaceStrings [ "_" ] [ "-" ] grammar.name}" upkgs.tree-sitter-grammars;
-                grammarOverlays = [
-                  (
-                    final: prev:
-                    builtins.mapAttrs (
-                      name: grammar:
-                      let
-                        packageName = "tree-sitter-${lib.replaceStrings [ "_" ] [ "-" ] name}";
-                      in
-                      upkgs.tree-sitter-grammars.${packageName} or grammar
-                    ) prev
-                  )
-                ];
+                  builtins.elem grammar [ "perl" ];
               };
           defaultEditor = true;
 
