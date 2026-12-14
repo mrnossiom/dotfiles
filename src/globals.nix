@@ -35,6 +35,7 @@
       lidarr = "lidarr.${wiro-world-net}";
       prowlarr = "prowlarr.${wiro-world-net}";
       radarr = "radarr.${wiro-world-net}";
+      transmission = "transmission.${wiro-world-net}";
 
       # hypixel-bank-tracker.xyz
       hypixel-bank-tracker = "hypixel-bank-tracker.xyz";
