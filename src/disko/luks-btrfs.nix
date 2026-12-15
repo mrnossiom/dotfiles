@@ -1,7 +1,6 @@
 {
   flake.diskoConfigurations.luks-btrfs = {
     disko.devices.disk.primary = {
-      device = "/dev/nvme0n1";
       content = {
         type = "gpt";
 

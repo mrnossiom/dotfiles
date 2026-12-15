@@ -2,8 +2,6 @@
   flake.diskoConfigurations.hetzner-ext4 = {
     disko.devices.disk.primary = {
       type = "disk";
-      device = "/dev/sda";
-
       content = {
         type = "gpt";
 
