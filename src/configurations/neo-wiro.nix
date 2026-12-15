@@ -47,9 +47,7 @@
               "nvme"
               "sdhci_pci"
             ];
-            boot.initrd.kernelModules = [ ];
             boot.kernelModules = [ "kvm-intel" ];
-            boot.extraModulePackages = [ ];
 
             networking.useDHCP = lib.mkDefault true;
 

@@ -36,9 +36,7 @@
               upkgs.helix
             else
               inputs'.helix.packages.default.override {
-                includeGrammarIf =
-                  grammar:
-                  builtins.elem grammar [ "perl" ];
+                includeGrammarIf = grammar: builtins.elem grammar [ "perl" ];
               };
           defaultEditor = true;
 

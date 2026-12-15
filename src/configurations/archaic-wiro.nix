@@ -40,9 +40,7 @@
               "sd_mod"
               "rtsx_pci_sdmmc"
             ];
-            boot.initrd.kernelModules = [ ];
             boot.kernelModules = [ "kvm-intel" ];
-            boot.extraModulePackages = [ ];
 
             fileSystems."/" = {
               device = "/dev/disk/by-uuid/c3e74034-2dc2-4462-a4f1-82fc5f8e7daf";
