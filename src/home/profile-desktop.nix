@@ -78,6 +78,7 @@
             evince
             figma-linux
             file-roller
+            finamp
             freecad
             gimp
             gnome-disk-utility
